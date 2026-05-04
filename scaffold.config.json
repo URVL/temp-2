@@ -1,0 +1,50 @@
+{
+  "name": "temp-2",
+  "version": "1.0.0",
+  "description": "Composed Solopreneur template built from temp-1 and temp-3 layers",
+  "variables": [
+    {
+      "name": "projectName",
+      "type": "string",
+      "required": true,
+      "description": "Generated project display name"
+    },
+    {
+      "name": "servicePort",
+      "type": "string",
+      "required": true,
+      "description": "HTTP port for the generated service"
+    }
+  ],
+  "compose": [
+    {
+      "source": "parts/temp-1"
+    },
+    {
+      "source": "parts/temp-3",
+      "target": "ops",
+      "vars": {
+        "runtimeName": "{{ projectName }}-ops"
+      }
+    }
+  ],
+  "structure": {
+    "verify_content": false,
+    "verify_files_content": [
+      "README.md",
+      "config/composition.yml",
+      "ops/observability/manifest.yml"
+    ],
+    "required": [
+      "README.md",
+      "config/",
+      "config/composition.yml",
+      "ops/",
+      "ops/observability/",
+      "ops/observability/manifest.yml"
+    ],
+    "ignore": [
+      "tmp/**"
+    ]
+  }
+}

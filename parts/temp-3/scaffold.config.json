@@ -1,0 +1,35 @@
+{
+  "name": "temp-3",
+  "version": "1.0.0",
+  "description": "Reusable observability layer for composed Solopreneur templates",
+  "variables": [
+    {
+      "name": "projectName",
+      "type": "string",
+      "required": true,
+      "description": "Generated project display name"
+    },
+    {
+      "name": "runtimeName",
+      "type": "string",
+      "required": true,
+      "description": "Runtime component name rendered by composed parent templates"
+    }
+  ],
+  "structure": {
+    "verify_content": false,
+    "verify_files_content": [
+      "observability/manifest.yml",
+      "scripts/smoke.sh"
+    ],
+    "required": [
+      "observability/",
+      "observability/manifest.yml",
+      "scripts/",
+      "scripts/smoke.sh"
+    ],
+    "ignore": [
+      "observability/generated/**"
+    ]
+  }
+}
